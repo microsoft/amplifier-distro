@@ -246,8 +246,8 @@ def test_provider_defaults_updated():
     """default_model matches design table for all 6 providers."""
     expected = {
         "anthropic": "claude-sonnet-5-6",
-        "openai": "gpt-5.4",
-        "google": "gemini-3.1-pro-preview",
+        "openai": "gpt-6.2-sol",
+        "google": "gemini-4-neon",
         "ollama": "llama3.1",
         "azure": "gpt-5.2",
         "github-copilot": "claude-sonnet-5.5",
