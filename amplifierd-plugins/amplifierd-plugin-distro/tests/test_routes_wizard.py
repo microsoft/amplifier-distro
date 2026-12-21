@@ -357,8 +357,8 @@ def test_validate_provider_returns_model_list_for_standard_provider(client):
     data = resp.json()
     assert data["status"] == "needs_model"
     assert "models" in data
-    assert "claude-sonnet-4-6" in data["models"]
-    assert data["default_model"] == "claude-sonnet-4-6"
+    assert "claude-sonnet-5-6" in data["models"]
+    assert data["default_model"] == "claude-sonnet-5-6"
 
 
 def test_validate_provider_copilot_with_env_token(client, monkeypatch):
@@ -373,7 +373,7 @@ def test_validate_provider_copilot_with_env_token(client, monkeypatch):
     assert data["status"] == "needs_model"
     assert data["token_source"] == "env"
     assert data["gh_token"] == ""  # env tokens are not exposed
-    assert "claude-sonnet-4.6" in data["models"]
+    assert "claude-sonnet-5.5" in data["models"]
 
 
 def test_validate_provider_copilot_with_gh_cli(client, monkeypatch):
