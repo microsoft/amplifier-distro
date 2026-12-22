@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_SESSION_TIMEOUT: int = 30 * 24 * 60 * 60  # 30 days in seconds
 
-_SECRET_FILENAME = "session-secret.key"  # noqa: S105
+_SECRET_FILENAME = "session-secret.key"
 _DEFAULT_SECRET_DIR = Path("~/.amplifier-distro").expanduser()
 
 

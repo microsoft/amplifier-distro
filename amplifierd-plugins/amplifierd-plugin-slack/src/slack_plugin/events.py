@@ -265,7 +265,7 @@ class SlackEventHandler:
                     )
                     if posted_ts is None:
                         posted_ts = ts  # Capture ts of the first (thread-creating) post
-        except Exception:  # noqa: BLE001
+        except Exception:
             logger.warning(
                 "Failed to send blocks, falling back to plain text", exc_info=True
             )
@@ -639,16 +639,21 @@ class SlackEventHandler:
                         channel, reply_ts, text=":octagonal_sign: Cancelled."
                     )
                 except Exception:
-                    pass
+                    logger.debug(
+                        "Failed to update cancel confirmation message", exc_info=True
+                    )
             except Exception:
                 logger.exception("Cancel failed for session %s", session_id_found)
                 try:
                     await self._client.update_message(
-                        channel, reply_ts,
+                        channel,
+                        reply_ts,
                         text=":warning: Cancel requested but may not have taken effect.",
                     )
                 except Exception:
-                    pass
+                    logger.debug(
+                        "Failed to update cancel warning message", exc_info=True
+                    )
             return
 
     def _track_prompt(

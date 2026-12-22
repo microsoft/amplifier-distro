@@ -83,8 +83,10 @@ async def _do_reload(app: Any) -> None:
         old_task.cancel()
         try:
             await old_task
-        except (asyncio.CancelledError, Exception):
+        except asyncio.CancelledError:
             pass
+        except Exception:
+            logger.debug("Previous prewarm task raised during cancellation", exc_info=True)
         logger.info("Cancelled in-flight prewarm task")
 
     # 2. Re-register overlay (in case it was just created by the wizard)

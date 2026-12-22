@@ -70,6 +70,7 @@ def _reconcile_provider_overlay(settings: DistroPluginSettings) -> None:
     try:
         data = yaml.safe_load(distro_settings_path.read_text()) or {}
     except Exception:
+        logger.debug("Failed to read distro settings %s", distro_settings_path, exc_info=True)
         return
 
     raw_providers = data.get("config", {}).get("providers", []) or []

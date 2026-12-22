@@ -22,10 +22,10 @@ from enum import StrEnum
 from pathlib import Path
 
 import yaml
+from amplifierd.security import tailscale
 from pydantic import BaseModel, Field
 
 from . import conventions
-from amplifierd.security import tailscale
 from .distro_settings import load as load_settings
 from .server.daemon import is_running, read_pid
 
@@ -320,12 +320,14 @@ def _check_git_configured() -> DiagnosticCheck:
     try:
         name_result = subprocess.run(
             ["git", "config", "--global", "user.name"],
+            check=False,
             capture_output=True,
             text=True,
             timeout=5,
         )
         email_result = subprocess.run(
             ["git", "config", "--global", "user.email"],
+            check=False,
             capture_output=True,
             text=True,
             timeout=5,
@@ -367,6 +369,7 @@ def _check_gh_authenticated() -> DiagnosticCheck:
     try:
         result = subprocess.run(
             ["gh", "auth", "status"],
+            check=False,
             capture_output=True,
             text=True,
             timeout=10,
