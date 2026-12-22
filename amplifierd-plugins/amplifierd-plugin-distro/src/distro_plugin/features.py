@@ -153,6 +153,7 @@ def check_feature_uris(settings: DistroPluginSettings) -> list[str]:
             except Exception:
                 msg = f"Feature '{feat.name}' ({fid}): bundle may be unreachable — {repo_url}"
                 warnings.append(msg)
-                logger.warning("%s", msg, exc_info=True)
+                logger.warning(msg)
+                logger.debug("Feature URI check failed for %s", repo_url, exc_info=True)
 
     return warnings
