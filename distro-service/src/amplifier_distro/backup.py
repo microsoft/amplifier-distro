@@ -244,6 +244,7 @@ def _detect_gh_handle() -> str | None:
     try:
         result = subprocess.run(
             ["gh", "api", "user", "--jq", ".login"],
+            check=False,
             capture_output=True,
             text=True,
             timeout=10,
@@ -269,6 +270,7 @@ def _ensure_repo_exists(repo_full: str) -> bool:
     """Create a private GitHub repo if it does not already exist."""
     result = subprocess.run(
         ["gh", "repo", "view", repo_full],
+        check=False,
         capture_output=True,
         text=True,
         timeout=30,
@@ -286,6 +288,7 @@ def _ensure_repo_exists(repo_full: str) -> bool:
             "--description",
             "Amplifier configuration backup (auto-managed)",
         ],
+        check=False,
         capture_output=True,
         text=True,
         timeout=30,

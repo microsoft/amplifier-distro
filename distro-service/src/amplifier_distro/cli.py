@@ -6,6 +6,7 @@ Additional commands: backup, restore, doctor, service
 from __future__ import annotations
 
 import json
+import logging
 import os
 import sys
 from pathlib import Path
@@ -13,6 +14,8 @@ from pathlib import Path
 import click
 
 from . import conventions
+
+logger = logging.getLogger(__name__)
 
 
 def _is_non_localhost(host: str) -> bool:
@@ -213,7 +216,7 @@ def _wait_and_announce(
                 return
             break  # server is up but still warming — move to phase 2
         except Exception:
-            pass
+            logger.debug("Server not ready yet at %s", ready_url, exc_info=True)
         time.sleep(poll_interval)
     else:
         # Timed out before server accepted any connection — surface URL and bail.
@@ -229,7 +232,7 @@ def _wait_and_announce(
                 click.echo(f"\n  \u2713 amp-distro ready \u2014 {url}\n")
                 return
         except Exception:
-            pass
+            logger.debug("Waiting for server readiness at %s", ready_url, exc_info=True)
         time.sleep(poll_interval)
 
     # Timed out during warm-up — surface the URL anyway so it is not lost.

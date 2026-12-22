@@ -30,8 +30,10 @@ FEATURES: dict[str, Feature] = {
         description="Remember context, decisions, and preferences across sessions",
         tier=1,
         includes=(
-            "git+https://github.com/ramparte/amplifier-collection-dev-memory@main"
-            "#subdirectory=behaviors/dev-memory.yaml",
+            (
+                "git+https://github.com/ramparte/amplifier-collection-dev-memory@main"
+                "#subdirectory=behaviors/dev-memory.yaml"
+            ),
         ),
         category="memory",
     ),
@@ -78,8 +80,10 @@ FEATURES: dict[str, Feature] = {
         description="Index and search past sessions",
         tier=2,
         includes=(
-            "git+https://github.com/ramparte/amplifier-toolkit@main"
-            "#subdirectory=bundles/session-discovery",
+            (
+                "git+https://github.com/ramparte/amplifier-toolkit@main"
+                "#subdirectory=bundles/session-discovery"
+            ),
         ),
         category="search",
     ),
@@ -139,9 +143,7 @@ def check_feature_uris(settings: DistroPluginSettings) -> list[str]:
         for uri in feat.includes:
             # Extract the GitHub repo URL from the git+ URI
             # e.g. "git+https://github.com/org/repo@main#sub=..." -> "https://github.com/org/repo"
-            repo_url = uri
-            if repo_url.startswith("git+"):
-                repo_url = repo_url[4:]
+            repo_url = uri.removeprefix("git+")
             repo_url = repo_url.split("@")[0].split("#")[0]
 
             try:
@@ -151,6 +153,6 @@ def check_feature_uris(settings: DistroPluginSettings) -> list[str]:
             except Exception:
                 msg = f"Feature '{feat.name}' ({fid}): bundle may be unreachable — {repo_url}"
                 warnings.append(msg)
-                logger.warning(msg)
+                logger.warning("%s", msg, exc_info=True)
 
     return warnings

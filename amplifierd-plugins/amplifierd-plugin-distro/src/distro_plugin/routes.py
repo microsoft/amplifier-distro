@@ -17,18 +17,14 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, TypedDict
 
-
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
-
 from starlette.responses import FileResponse, HTMLResponse, RedirectResponse
 
 from distro_plugin.config import DistroPluginSettings
-from distro_plugin.distro_settings import (
-    load as load_distro_settings,
-    settings_path as distro_settings_path,
-    update as update_distro_settings,
-)
+from distro_plugin.distro_settings import load as load_distro_settings
+from distro_plugin.distro_settings import settings_path as distro_settings_path
+from distro_plugin.distro_settings import update as update_distro_settings
 from distro_plugin.features import FEATURES, features_for_tier, get_enabled_features
 from distro_plugin.overlay import (
     add_include,
@@ -288,7 +284,7 @@ def create_routes() -> APIRouter:
             if compute_phase(settings) != "ready":
                 return RedirectResponse(url="/distro/setup")
         except Exception:
-            pass
+            logger.debug("Failed to determine setup phase for root redirect", exc_info=True)
         return RedirectResponse(url="/chat/")
 
     @outer.get("/favicon.svg", include_in_schema=False)
@@ -737,8 +733,10 @@ def create_routes() -> APIRouter:
 
         # Fall back to gh auth token
         try:
-            result = subprocess.run(
+            result = await asyncio.to_thread(
+                subprocess.run,
                 ["gh", "auth", "token"],
+                check=False,
                 capture_output=True,
                 text=True,
                 timeout=10,

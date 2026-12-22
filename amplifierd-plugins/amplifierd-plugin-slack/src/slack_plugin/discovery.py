@@ -227,8 +227,7 @@ class AmplifierDiscovery:
                     session_count += 1
                     try:
                         mt = transcript.stat().st_mtime
-                        if mt > latest_mtime:
-                            latest_mtime = mt
+                        latest_mtime = max(latest_mtime, mt)
                     except OSError:
                         pass
 

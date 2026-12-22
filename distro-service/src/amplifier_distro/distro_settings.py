@@ -8,8 +8,10 @@ without constructing a ``DistroPluginSettings`` instance each time.
 from __future__ import annotations
 
 from distro_plugin.config import DistroPluginSettings
-from distro_plugin.distro_settings import DistroSettings as DistroSettings
+from distro_plugin.distro_settings import DistroSettings
 from distro_plugin.distro_settings import load as _load
+
+__all__ = ["DistroSettings", "load"]
 
 
 def load() -> DistroSettings:
