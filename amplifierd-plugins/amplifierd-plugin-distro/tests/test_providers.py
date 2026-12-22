@@ -226,7 +226,7 @@ def test_github_copilot_in_catalog():
     assert copilot.needs_key is False
     assert copilot.module_id == "provider-github-copilot"
     assert copilot.env_var == "GITHUB_TOKEN"
-    assert copilot.default_model == "claude-sonnet-4.6"
+    assert copilot.default_model == "claude-sonnet-5.5"
     assert len(copilot.fallback_models) == 13
 
 
@@ -245,12 +245,12 @@ def test_fallback_models_populated_for_all_providers():
 def test_provider_defaults_updated():
     """default_model matches design table for all 6 providers."""
     expected = {
-        "anthropic": "claude-sonnet-4-6",
-        "openai": "gpt-5.4",
-        "google": "gemini-3.1-pro-preview",
+        "anthropic": "claude-sonnet-5-6",
+        "openai": "gpt-6.2-sol",
+        "google": "gemini-4-neon",
         "ollama": "llama3.1",
         "azure": "gpt-5.2",
-        "github-copilot": "claude-sonnet-4.6",
+        "github-copilot": "claude-sonnet-5.5",
     }
     for pid, model in expected.items():
         assert PROVIDERS[pid].default_model == model, (
@@ -517,7 +517,7 @@ def test_add_provider_config_omits_api_key_for_keyless(settings):
     data = yaml.safe_load(_settings_path(settings).read_text())
     entry = next(e for e in data["config"]["providers"] if e["id"] == "github-copilot")
     assert "api_key" not in entry["config"]
-    assert entry["config"]["default_model"] == "claude-sonnet-4.6"
+    assert entry["config"]["default_model"] == "claude-sonnet-5.5"
 
 
 def test_register_with_model_override(settings, monkeypatch):
@@ -638,12 +638,12 @@ def test_get_provider_catalog_includes_needs_key_and_fallback_models(settings):
 
     copilot = next(p for p in catalog if p["id"] == "github-copilot")
     assert copilot["needs_key"] is False
-    assert copilot["default_model"] == "claude-sonnet-4.6"
+    assert copilot["default_model"] == "claude-sonnet-5.5"
     assert len(copilot["fallback_models"]) == 13
 
     anthropic = next(p for p in catalog if p["id"] == "anthropic")
     assert anthropic["needs_key"] is True
-    assert anthropic["default_model"] == "claude-sonnet-4-6"
+    assert anthropic["default_model"] == "claude-sonnet-5-6"
 
 
 # -- Provider settings path separation (#new) --------------------------------
